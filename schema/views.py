@@ -14,7 +14,6 @@ from django_tables2.views import SingleTableMixin
 from django_filters.views import FilterView
 from watson.views import SearchMixin
 from taggit.models import Tag
-from dal import autocomplete
 
 from schema.models import Accessory, Archive, Battery, BulkFilm, Camera, CameraModel, Developer, Enlarger, EnlargerModel, FilmStock, Filter
 from schema.models import Flash, FlashModel, Format, Lens, LensModel, Manufacturer
@@ -1416,17 +1415,3 @@ class TagDetail(generic.DetailView):
 
         context['taggeditems'] = items
         return context
-
-
-class TagAutocomplete(autocomplete.Select2QuerySetView):
-    def get_queryset(self):
-        # Don't forget to filter out results depending on the visitor !
-        if not self.request.user.is_authenticated:
-            return Tag.objects.none()
-
-        qs = Tag.objects.all().order_by('name')
-
-        if self.q:
-            qs = qs.filter(name__istartswith=self.q)
-
-        return qs

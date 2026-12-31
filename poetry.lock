@@ -151,26 +151,6 @@ argon2 = ["argon2-cffi (>=19.1.0)"]
 bcrypt = ["bcrypt"]
 
 [[package]]
-name = "django-autocomplete-light"
-version = "3.12.1"
-description = "Fresh autocompletes for Django"
-optional = false
-python-versions = "*"
-groups = ["main"]
-files = [
-    {file = "django_autocomplete_light-3.12.1.tar.gz", hash = "sha256:50f7b83681feec6491c38e6114d7a4fe80f9e99a8cc6c8458a3e7bb137ad6b1d"},
-]
-
-[package.dependencies]
-django = ">=3.2"
-
-[package.extras]
-genericm2m = ["django-generic-m2m"]
-gfk = ["django-querysetsequence (>=0.11)"]
-nested = ["django-nested-admin (>=3.0.21)"]
-tags = ["django-taggit"]
-
-[[package]]
 name = "django-autosequence"
 version = "0.8.0"
 description = "A Django model field providing a configurable automatic sequence of values."
@@ -1553,4 +1533,4 @@ pgsql = ["psycopg2"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "ff307af4edb678172f871b63aa50d993f26c4e49d4aef28bd5eca884b93f43a0"
+content-hash = "b9634e61c7b7a9b94abbe6854ba741a7e2992106b74e29bb9f8cdb84b51da37f"
