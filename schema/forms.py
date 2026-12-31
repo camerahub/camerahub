@@ -5,7 +5,6 @@ from django_currentuser.middleware import get_current_user
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Layout, Fieldset, Submit, Div, Hidden, HTML
 from crispy_forms.bootstrap import FormActions, AppendedText, InlineCheckboxes, PrependedText, TabHolder, Tab
-from dal import autocomplete
 from bootstrap_datepicker_plus.widgets import DatePickerInput, DateTimePickerInput, YearPickerInput, MonthPickerInput, TimePickerInput
 
 from schema.models import Accessory, Archive, Battery, BulkFilm, Camera, CameraModel, Developer, Enlarger, EnlargerModel, FilmStock, Filter
@@ -191,12 +190,11 @@ class CameraSellForm(ModelForm):
         )
 
 
-class CameraModelForm(autocomplete.FutureModelForm):
+class CameraModelForm(ModelForm):
     class Meta:
         model = CameraModel
         fields = '__all__'
         widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete'),
             'introduced': YearPickerInput(format='%Y'),
             'discontinued': YearPickerInput(format='%Y'),
         }
@@ -328,9 +326,7 @@ class DeveloperForm(ModelForm):
         model = Developer
         fields = ['manufacturer', 'name', 'for_paper',
                   'for_film', 'chemistry', 'tags']
-        widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete')
-        }
+        widgets = {        }
         if ('makemigrations' in sys.argv or 'migrate' in sys.argv or 'test' in sys.argv):
             fields.remove('manufacturer')
 
@@ -359,9 +355,7 @@ class EnlargerModelForm(ModelForm):
                   'type', 'light_source', 'introduced', 'discontinued', 'tags', 'image', 'image_attribution', 'image_attribution_link']
         widgets = {
             'introduced': YearPickerInput(format='%Y'),
-            'discontinued': YearPickerInput(format='%Y'),
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete')
-        }
+            'discontinued': YearPickerInput(format='%Y'),        }
         if ('makemigrations' in sys.argv or 'migrate' in sys.argv or 'test' in sys.argv):
             fields.remove('manufacturer')
             fields.remove('negative_size')
@@ -424,9 +418,7 @@ class FilmStockForm(ModelForm):
         model = FilmStock
         fields = ['name', 'manufacturer', 'iso',
                   'colour', 'panchromatic', 'process', 'tags']
-        widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete')
-        }
+        widgets = {        }
         if ('makemigrations' in sys.argv or 'migrate' in sys.argv or 'test' in sys.argv):
             fields.remove('manufacturer')
             fields.remove('process')
@@ -474,9 +466,7 @@ class FlashModelForm(ModelForm):
         model = FlashModel
         fields = ['manufacturer', 'model', 'disambiguation', 'guide_number', 'gn_info', 'battery_powered', 'pc_sync', 'hot_shoe', 'light_stand', 'battery_type',
                   'battery_qty', 'manual_control', 'swivel_head', 'tilt_head', 'zoom', 'ttl', 'trigger_voltage', 'tags', 'image', 'image_attribution', 'image_attribution_link']
-        widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete')
-        }
+        widgets = {        }
         if ('makemigrations' in sys.argv or 'migrate' in sys.argv or 'test' in sys.argv):
             fields.remove('manufacturer')
             fields.remove('battery_type')
@@ -627,9 +617,7 @@ class LensModelForm(ModelForm):
         model = LensModel
         fields = ['manufacturer', 'model', 'disambiguation', 'mount', 'purpose', 'introduced', 'discontinued', 'zoom', 'min_focal_length', 'max_focal_length', 'max_aperture', 'min_aperture', 'closest_focus', 'elements', 'groups', 'nominal_min_angle_diag', 'nominal_max_angle_diag', 'lens_type', 'image_circle', 'aperture_blades',
                   'coating', 'autofocus', 'perspective_control', 'magnification', 'negative_size', 'weight', 'length', 'diameter', 'filter_thread', 'hood', 'shutter_model', 'notes', 'tags', 'link', 'image', 'image_attribution', 'image_attribution_link', 'diagram', 'diagram_attribution', 'diagram_attribution_link']
-        widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete'),
-            'introduced': YearPickerInput(format='%Y'),
+        widgets = {            'introduced': YearPickerInput(format='%Y'),
             'discontinued': YearPickerInput(format='%Y'),
         }
 
@@ -698,9 +686,7 @@ class ManufacturerForm(ModelForm):
         model = Manufacturer
         fields = ['name', 'city', 'country', 'link',
                   'founded', 'dissolved', 'tags']
-        widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete'),
-            'founded': YearPickerInput(format='%Y'),
+        widgets = {            'founded': YearPickerInput(format='%Y'),
             'dissolved': YearPickerInput(format='%Y'),
         }
 
@@ -728,9 +714,7 @@ class MountForm(ModelForm):
         model = Mount
         fields = ['mount', 'shutter_in_lens', 'type',
                   'purpose', 'notes', 'manufacturer', 'tags']
-        widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete')
-        }
+        widgets = {        }
         if ('makemigrations' in sys.argv or 'migrate' in sys.argv or 'test' in sys.argv):
             fields.remove('manufacturer')
 
@@ -800,9 +784,7 @@ class PaperStockForm(ModelForm):
         model = PaperStock
         fields = ['name', 'manufacturer',
                   'resin_coated', 'colour', 'finish', 'tags']
-        widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete')
-        }
+        widgets = {        }
         if ('makemigrations' in sys.argv or 'migrate' in sys.argv or 'test' in sys.argv):
             fields.remove('manufacturer')
 
@@ -1257,9 +1239,7 @@ class TeleconverterModelForm(ModelForm):
         model = TeleconverterModel
         fields = ['model', 'manufacturer', 'disambiguation', 'mount',
                   'factor', 'elements', 'groups', 'multicoated', 'tags', 'image', 'image_attribution', 'image_attribution_link']
-        widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete')
-        }
+        widgets = {        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -1297,9 +1277,7 @@ class TonerForm(ModelForm):
             'stock_dilution',
             'tags',
         ]
-        widgets = {
-            'tags': autocomplete.TaggitSelect2('schema:tag-autocomplete')
-        }
+        widgets = {        }
         if ('makemigrations' in sys.argv or 'migrate' in sys.argv or 'test' in sys.argv):
             fields.remove('manufacturer')
 
