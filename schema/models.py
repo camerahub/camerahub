@@ -8,7 +8,6 @@ from django.core.exceptions import ValidationError
 from django.urls import reverse
 from django.utils.safestring import mark_safe
 from djmoney.models.fields import MoneyField
-from djchoices import DjangoChoices, ChoiceItem
 from django_currentuser.db.models import CurrentUserField
 from autosequence.fields import AutoSequenceField
 from slugify import slugify, Slugify, UniqueSlugify
@@ -139,18 +138,18 @@ class Manufacturer(models.Model):
 
 class Archive(models.Model):
     # Choices for archive types
-    class ArchiveType(DjangoChoices):
-        Negative = ChoiceItem()
-        Slide = ChoiceItem()
-        Print = ChoiceItem()
+    class ArchiveType(models.TextChoices):
+        NEGATIVE = 'Negative', 'Negative'
+        SLIDE = 'Slide', 'Slide'
+        PRINT = 'Print', 'Print'
 
     # Choices for archive storage
-    class ArchiveStorage(DjangoChoices):
-        Ringbinder = ChoiceItem()
-        Folder = ChoiceItem()
-        Box = ChoiceItem()
-        Portfolio = ChoiceItem()
-        Slide_tray = ChoiceItem()
+    class ArchiveStorage(models.TextChoices):
+        RINGBINDER = 'Ringbinder', 'Ringbinder'
+        FOLDER = 'Folder', 'Folder'
+        BOX = 'Box', 'Box'
+        PORTFOLIO = 'Portfolio', 'Portfolio'
+        SLIDE_TRAY = 'Slide_tray', 'Slide_tray'
 
     type = models.CharField(max_length=8, choices=ArchiveType.choices,
                             help_text='What is stored in this archive?')
@@ -203,17 +202,17 @@ class Archive(models.Model):
 
 
 class Battery(models.Model):
-    class Chemistry(DjangoChoices):
-        Alkaline = ChoiceItem()
-        Nickel_cadmium = ChoiceItem()
-        Nickel_metal_hydride = ChoiceItem()
-        Carbon_zinc = ChoiceItem()
-        Lithium = ChoiceItem()
-        Lithium_ion = ChoiceItem()
-        Lithium_polymer = ChoiceItem()
-        Mercury = ChoiceItem()
-        Zinc_air = ChoiceItem()
-        Silver_oxide = ChoiceItem()
+    class Chemistry(models.TextChoices):
+        ALKALINE = 'Alkaline', 'Alkaline'
+        NICKEL_CADMIUM = 'Nickel_cadmium', 'Nickel_cadmium'
+        NICKEL_METAL_HYDRIDE = 'Nickel_metal_hydride', 'Nickel_metal_hydride'
+        CARBON_ZINC = 'Carbon_zinc', 'Carbon_zinc'
+        LITHIUM = 'Lithium', 'Lithium'
+        LITHIUM_ION = 'Lithium_ion', 'Lithium_ion'
+        LITHIUM_POLYMER = 'Lithium_polymer', 'Lithium_polymer'
+        MERCURY = 'Mercury', 'Mercury'
+        ZINC_AIR = 'Zinc_air', 'Zinc_air'
+        SILVER_OXIDE = 'Silver_oxide', 'Silver_oxide'
 
     name = models.CharField(
         help_text='Common name of the battery', max_length=45, unique=True)
@@ -549,14 +548,14 @@ class Flash(models.Model):
 
 class EnlargerModel(models.Model):
 
-    class EnlargerType(DjangoChoices):
-        Diffusion = ChoiceItem()
-        Condenser = ChoiceItem()
+    class EnlargerType(models.TextChoices):
+        DIFFUSION = 'Diffusion', 'Diffusion'
+        CONDENSER = 'Condenser', 'Condenser'
 
-    class LightSource(DjangoChoices):
-        Incandescent = ChoiceItem()
-        Cold_cathode = ChoiceItem()
-        LED = ChoiceItem()
+    class LightSource(models.TextChoices):
+        INCANDESCENT = 'Incandescent', 'Incandescent'
+        COLD_CATHODE = 'Cold_cathode', 'Cold_cathode'
+        LED = 'LED', 'LED'
 
     manufacturer = models.ForeignKey(
         Manufacturer, on_delete=models.CASCADE, help_text='Manufacturer of this enlarger')
@@ -718,20 +717,20 @@ class MeteringMode(models.Model):
 class Mount(models.Model):
 
     # Choices for mount types
-    class MountType(DjangoChoices):
-        Bayonet = ChoiceItem()
-        Breech_lock = ChoiceItem()
-        Screw = ChoiceItem()
-        Friction = ChoiceItem()
-        Lens_board = ChoiceItem()
+    class MountType(models.TextChoices):
+        BAYONET = 'Bayonet', 'Bayonet'
+        BREECH_LOCK = 'Breech_lock', 'Breech_lock'
+        SCREW = 'Screw', 'Screw'
+        FRICTION = 'Friction', 'Friction'
+        LENS_BOARD = 'Lens_board', 'Lens_board'
 
     # Choices for mount purposes
-    class Purpose(DjangoChoices):
-        Camera = ChoiceItem()
-        Enlarger = ChoiceItem()
-        Projector = ChoiceItem()
-        Telescope = ChoiceItem()
-        Microscope = ChoiceItem()
+    class Purpose(models.TextChoices):
+        CAMERA = 'Camera', 'Camera'
+        ENLARGER = 'Enlarger', 'Enlarger'
+        PROJECTOR = 'Projector', 'Projector'
+        TELESCOPE = 'Telescope', 'Telescope'
+        MICROSCOPE = 'Microscope', 'Microscope'
 
     mount = models.CharField(
         help_text='Name of this lens mount (e.g. Canon FD)', max_length=45, unique=True)
@@ -779,13 +778,13 @@ class Mount(models.Model):
 
 class PaperStock(models.Model):
     # Choices for mount purposes
-    class Finish(DjangoChoices):
-        Matt = ChoiceItem()
-        Gloss = ChoiceItem()
-        Satin = ChoiceItem()
-        Semi_gloss = ChoiceItem()
-        Pearl = ChoiceItem()
-        Lustre = ChoiceItem()
+    class Finish(models.TextChoices):
+        MATT = 'Matt', 'Matt'
+        GLOSS = 'Gloss', 'Gloss'
+        SATIN = 'Satin', 'Satin'
+        SEMI_GLOSS = 'Semi_gloss', 'Semi_gloss'
+        PEARL = 'Pearl', 'Pearl'
+        LUSTRE = 'Lustre', 'Lustre'
 
     name = models.CharField(
         help_text='Name of this paper stock', max_length=45)
@@ -827,9 +826,9 @@ class PaperStock(models.Model):
 
 class Person(models.Model):
 
-    class PersonType(DjangoChoices):
-        Individual = ChoiceItem()
-        Business = ChoiceItem()
+    class PersonType(models.TextChoices):
+        INDIVIDUAL = 'Individual', 'Individual'
+        BUSINESS = 'Business', 'Business'
 
     name = models.CharField(
         help_text='Name of the person or business', max_length=45, unique=True)
@@ -1292,26 +1291,26 @@ class Developer(models.Model):
 
 class LensModel(models.Model):
     # Choices for focus type
-    class CoatingType(DjangoChoices):
-        Uncoated = ChoiceItem()
-        Single_coated = ChoiceItem()
-        Multi_coated = ChoiceItem()
+    class CoatingType(models.TextChoices):
+        UNCOATED = 'Uncoated', 'Uncoated'
+        SINGLE_COATED = 'Single_coated', 'Single_coated'
+        MULTI_COATED = 'Multi_coated', 'Multi_coated'
 
     # Choices for lens type
-    class LensType(DjangoChoices):
-        Super_telephoto = ChoiceItem()
-        Medium_telephoto = ChoiceItem()
-        Short_telephoto = ChoiceItem()
-        Normal = ChoiceItem()
-        Wide_angle = ChoiceItem()
-        Super_wide_angle = ChoiceItem()
-        Fisheye = ChoiceItem()
+    class LensType(models.TextChoices):
+        SUPER_TELEPHOTO = 'Super_telephoto', 'Super_telephoto'
+        MEDIUM_TELEPHOTO = 'Medium_telephoto', 'Medium_telephoto'
+        SHORT_TELEPHOTO = 'Short_telephoto', 'Short_telephoto'
+        NORMAL = 'Normal', 'Normal'
+        WIDE_ANGLE = 'Wide_angle', 'Wide_angle'
+        SUPER_WIDE_ANGLE = 'Super_wide_angle', 'Super_wide_angle'
+        FISHEYE = 'Fisheye', 'Fisheye'
 
     # Choices for lens purpose
-    class LensPurpose(DjangoChoices):
-        Camera = ChoiceItem()
-        Enlarger = ChoiceItem()
-        Projector = ChoiceItem()
+    class LensPurpose(models.TextChoices):
+        CAMERA = 'Camera', 'Camera'
+        ENLARGER = 'Enlarger', 'Enlarger'
+        PROJECTOR = 'Projector', 'Projector'
 
     manufacturer = models.ForeignKey(
         Manufacturer, on_delete=models.CASCADE, help_text='Manufacturer of this lens model')
@@ -1532,53 +1531,53 @@ class LensModel(models.Model):
 
 class CameraModel(models.Model):
     # Choices for body types
-    class BodyType(DjangoChoices):
-        Box_camera = ChoiceItem()
-        Folding_camera = ChoiceItem()
-        Compact_camera = ChoiceItem()
-        SLR = ChoiceItem()
-        TLR = ChoiceItem()
-        Bridge_camera = ChoiceItem()
-        View_camera = ChoiceItem()
-        Pistol_grip_camera = ChoiceItem()
-        Miniature_camera = ChoiceItem()
+    class BodyType(models.TextChoices):
+        BOX_CAMERA = 'Box_camera', 'Box_camera'
+        FOLDING_CAMERA = 'Folding_camera', 'Folding_camera'
+        COMPACT_CAMERA = 'Compact_camera', 'Compact_camera'
+        SLR = 'SLR', 'SLR'
+        TLR = 'TLR', 'TLR'
+        BRIDGE_CAMERA = 'Bridge_camera', 'Bridge_camera'
+        VIEW_CAMERA = 'View_camera', 'View_camera'
+        PISTOL_GRIP_CAMERA = 'Pistol_grip_camera', 'Pistol_grip_camera'
+        MINIATURE_CAMERA = 'Miniature_camera', 'Miniature_camera'
 
     # Choices for focus type
-    class FocusType(DjangoChoices):
-        Autofocus = ChoiceItem()
-        Fixed_focus = ChoiceItem()
-        Zone_focus = ChoiceItem('Zone_focus', 'Manual focus (zone focus)')
-        Rangefinder = ChoiceItem('Rangefinder', 'Manual focus (rangefinder)')
-        SLR = ChoiceItem('SLR', 'Manual focus (SLR)')
-        TLR = ChoiceItem('TLR', 'Manual focus (TLR)')
-        View_camera = ChoiceItem('View_camera', 'Manual focus (view camera)')
+    class FocusType(models.TextChoices):
+        AUTOFOCUS = 'Autofocus', 'Autofocus'
+        FIXED_FOCUS = 'Fixed_focus', 'Fixed_focus'
+        ZONE_FOCUS = 'Zone_focus', 'Manual focus (zone focus)'
+        RANGEFINDER = 'Rangefinder', 'Manual focus (rangefinder)'
+        SLR = 'SLR', 'Manual focus (SLR)'
+        TLR = 'TLR', 'Manual focus (TLR)'
+        VIEW_CAMERA = 'View_camera', 'Manual focus (view camera)'
 
     # Choices for shutter type
-    class ShutterType(DjangoChoices):
-        Focal_plane_cloth = ChoiceItem()
-        Focal_plane_metal = ChoiceItem()
-        Leaf = ChoiceItem()
-        Rotary = ChoiceItem()
-        Sliding = ChoiceItem()
-        Electronic = ChoiceItem()
+    class ShutterType(models.TextChoices):
+        FOCAL_PLANE_CLOTH = 'Focal_plane_cloth', 'Focal_plane_cloth'
+        FOCAL_PLANE_METAL = 'Focal_plane_metal', 'Focal_plane_metal'
+        LEAF = 'Leaf', 'Leaf'
+        ROTARY = 'Rotary', 'Rotary'
+        SLIDING = 'Sliding', 'Sliding'
+        ELECTRONIC = 'Electronic', 'Electronic'
 
     # Choices for metering type
-    class MeteringType(DjangoChoices):
-        Cadmium_sulphide_CdS = ChoiceItem()
-        Selenium = ChoiceItem()
-        Silicon = ChoiceItem()
+    class MeteringType(models.TextChoices):
+        CADMIUM_SULPHIDE_CDS = 'Cadmium_sulphide_CdS', 'Cadmium_sulphide_CdS'
+        SELENIUM = 'Selenium', 'Selenium'
+        SILICON = 'Silicon', 'Silicon'
 
     # Choices for shoe type
-    class ShoeType(DjangoChoices):
-        No_shoe = ChoiceItem()
-        Hot_shoe = ChoiceItem()
-        Cold_shoe = ChoiceItem()
+    class ShoeType(models.TextChoices):
+        NO_SHOE = 'No_shoe', 'No_shoe'
+        HOT_SHOE = 'Hot_shoe', 'Hot_shoe'
+        COLD_SHOE = 'Cold_shoe', 'Cold_shoe'
 
     # Choices for focus type
-    class CoatingType(DjangoChoices):
-        Uncoated = ChoiceItem()
-        Single_coated = ChoiceItem()
-        Multi_coated = ChoiceItem()
+    class CoatingType(models.TextChoices):
+        UNCOATED = 'Uncoated', 'Uncoated'
+        SINGLE_COATED = 'Single_coated', 'Single_coated'
+        MULTI_COATED = 'Multi_coated', 'Multi_coated'
 
     manufacturer = models.ForeignKey(
         Manufacturer, on_delete=models.CASCADE, help_text='Manufacturer of this camera model', verbose_name='manufacturer')
@@ -1863,18 +1862,18 @@ class CameraModel(models.Model):
 
 class Accessory(models.Model):
     # Choices for accessory types
-    class AccessoryType(DjangoChoices):
-        Battery_grip = ChoiceItem()
-        Case = ChoiceItem()
-        Film_back = ChoiceItem()
-        Focusing_screen = ChoiceItem()
-        Lens_hood = ChoiceItem()
-        Lens_cap = ChoiceItem()
-        Power_winder = ChoiceItem()
-        Viewfinder = ChoiceItem()
-        Rangefinder = ChoiceItem()
-        Projector = ChoiceItem()
-        Light_meter = ChoiceItem()
+    class AccessoryType(models.TextChoices):
+        BATTERY_GRIP = 'Battery_grip', 'Battery_grip'
+        CASE = 'Case', 'Case'
+        FILM_BACK = 'Film_back', 'Film_back'
+        FOCUSING_SCREEN = 'Focusing_screen', 'Focusing_screen'
+        LENS_HOOD = 'Lens_hood', 'Lens_hood'
+        LENS_CAP = 'Lens_cap', 'Lens_cap'
+        POWER_WINDER = 'Power_winder', 'Power_winder'
+        VIEWFINDER = 'Viewfinder', 'Viewfinder'
+        RANGEFINDER = 'Rangefinder', 'Rangefinder'
+        PROJECTOR = 'Projector', 'Projector'
+        LIGHT_METER = 'Light_meter', 'Light_meter'
 
     type = models.CharField(choices=AccessoryType.choices,
                             help_text='Type of accessory', max_length=15)
@@ -2150,11 +2149,11 @@ class Camera(models.Model):
 class Film(models.Model):
 
     # Choices for film status
-    class Status(DjangoChoices):
-        Available = ChoiceItem()
-        Loaded = ChoiceItem()
-        Developed = ChoiceItem()
-        Archived = ChoiceItem()
+    class Status(models.TextChoices):
+        AVAILABLE = 'Available', 'Available'
+        LOADED = 'Loaded', 'Loaded'
+        DEVELOPED = 'Developed', 'Developed'
+        ARCHIVED = 'Archived', 'Archived'
 
     filmstock = models.ForeignKey(
         FilmStock, on_delete=models.CASCADE, help_text='Filmstock that this film is')
