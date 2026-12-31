@@ -42,7 +42,7 @@ django-fullurl = "^1"
 django-filter = "*"
 awesome-slugify = "^1.6.5"
 django-watson = "^1.6"
-django-taggit = "^4"
+django-taggit = "^7"
 django-versatileimagefield = "^3"
 numpy = "^1"
 django-social-share = "^2"
@@ -69,6 +69,7 @@ pytest = ">=7,<10"
 pylint-django = "^2"
 autopep8 = "^2"
 pylint = ">=3"
+setuptools = "^69"
 
 [tool.poetry.extras]
 pgsql = ["psycopg2"]
