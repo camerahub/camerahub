@@ -165,7 +165,7 @@
   <tr>
     <td>Optical diagram</td>
     <td>
-      <a href="#diagram" data-toggle="modal">
+      <a href="#diagram" data-bs-toggle="modal">
         <img src="{{ object.diagram.url }}" style="width: 200px;" class="img-fluid img-thumbnail" />
       </a>
 
@@ -176,9 +176,7 @@
           <div class="modal-content">
             <div class="modal-header">
               <h5 class="modal-title" id="diagramLabel">{{ object }}</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
               <figure class="figure">

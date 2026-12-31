@@ -8,18 +8,18 @@
 {% block content %}
 <div class="container">
     <div class="row justify-content-center">
-        <ul class="list-unstyled">
+        <div class="list-group">
             {% for stat in stats %}
-            <li class="media my-4">
-                <a href="{{ stat.url }}"><img class="mr-3" src="{% static stat.image %}" style="width: 80px"></a>
-                <div class="media-body">
-                    <h4 class="mt-0 mb-1">{{ stat.value }}</h4>
-                    {% if stat.subheading %}<h5 class="mt-0 mb-1">{{ stat.subheading }}</h5>{% endif %}
-                    <p>{{ stat.item }}</p>
+            <div class="list-group-item d-flex gap-3 align-items-start">
+                <a href="{{ stat.url }}" class="flex-shrink-0"><img src="{% static stat.image %}" style="width: 80px; height: 80px; object-fit: contain;"></a>
+                <div class="flex-grow-1">
+                    <h4 class="mb-1">{{ stat.value }}</h4>
+                    {% if stat.subheading %}<h5 class="mb-1">{{ stat.subheading }}</h5>{% endif %}
+                    <p class="mb-0">{{ stat.item }}</p>
                 </div>
-            </li>
+            </div>
             {% endfor %}
-        </ul>
+        </div>
     </div>
 </div>
 {% endblock %}

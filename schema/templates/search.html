@@ -10,9 +10,9 @@
 {% block content %}
 <p>Search results{% if query %} for &ldquo;{{query}}&rdquo;{% endif %}</p>
 {% if search_results %}
-<ul class="list-unstyled">
+<ul class="list-group">
     {% for result in search_results %}
-    <li class="media my-4"><img class="mr-3" src="{% get_static_prefix %}svg/{{ result.object.icon }}"
+    <li class="list-group-item d-flex gap-3"><img class="flex-shrink-0" src="{% get_static_prefix %}svg/{{ result.object.icon }}"
             alt="{{ result.object|model_name|title }}" title="{{ result.object|model_name|title }}" width="30"
             height="30"><a href="{{ result.url }}">{{ result }}</a></li>
     {% endfor %}

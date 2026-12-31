@@ -4,15 +4,15 @@
     <a class="navbar-brand" href="{% url 'schema:index' %}">
         <h4>CameraHub</h4>
     </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav mr-auto">
+        <ul class="navbar-nav ms-auto">
 
-            <li class="nav-item active dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="publicnavbarDropdown" role="button" data-toggle="dropdown"
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="publicnavbarDropdown" role="button" data-bs-toggle="dropdown"
                     aria-haspopup="true" aria-expanded="false">
                     Public data
                 </a>
@@ -39,8 +39,8 @@
             </li>
 
             {% if user.is_authenticated %}
-            <li class="nav-item active dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="privatenavbarDropdown" role="button" data-toggle="dropdown"
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="privatenavbarDropdown" role="button" data-bs-toggle="dropdown"
                     aria-haspopup="true" aria-expanded="false">
                     Private data
                 </a>
@@ -64,8 +64,8 @@
             </li>
             {% endif %}
 
-            <li class="nav-item active dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="helpnavbarDropdown" role="button" data-toggle="dropdown"
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="helpnavbarDropdown" role="button" data-bs-toggle="dropdown"
                     aria-haspopup="true" aria-expanded="false">
                     Help
                 </a>
@@ -78,8 +78,8 @@
             </li>
 
             {% if user.is_authenticated %}
-            <li class="nav-item active dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="usernavbarDropdown" role="button" data-toggle="dropdown"
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="usernavbarDropdown" role="button" data-bs-toggle="dropdown"
                     aria-haspopup="true" aria-expanded="false">
                     {{ user.username }}
                 </a>
@@ -90,14 +90,14 @@
                 </div>
             </li>
             {% else %}
-            <li class="nav-item active">
+            <li class="nav-item">
                 <a class="nav-link" href="{% url 'login' %}">Login</a>
             </li>
             {% endif %}
         </ul>
-        <form class="form-inline my-2 my-lg-0" action="{% url 'schema:search' %}">
-            <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search" name="q" value="{{request.GET.q}}">
-            <button class="btn btn-light my-2 my-sm-0" type="submit">Search</button>
+        <form class="d-flex" role="search" action="{% url 'schema:search' %}">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="q" value="{{request.GET.q}}">
+            <button class="btn btn-light" type="submit">Search</button>
         </form>
     </div>
 </nav>
