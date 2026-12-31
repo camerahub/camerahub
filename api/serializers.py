@@ -339,6 +339,7 @@ class ExifSerializer(ModelSerializer):
         except (ValueError, AttributeError):
             negdate = None
 
+        filmdate = None
         if negdate is None:
             try:
                 filmdate = obj.negative.film.date_processed
