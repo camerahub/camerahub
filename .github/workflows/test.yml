@@ -28,6 +28,7 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
+          cache: 'pip'
       - name: Install system dependencies
         run: sudo apt update && sudo apt install -y build-essential python3-dev libgdal-dev
       # install & configure poetry
@@ -35,16 +36,26 @@ jobs:
         uses: snok/install-poetry@v1.3.1
         with:
           virtualenvs-create: true
+          virtualenvs-in-project: true
+      # cache poetry dependencies
+      - name: Cache Poetry dependencies
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: ${{ runner.os }}-poetry-${{ matrix.python-version }}-${{ hashFiles('**/poetry.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-poetry-${{ matrix.python-version }}-
       # install dependencies
       - name: Install dependencies
         run: poetry install
       - name: Run pylint
         run: "poetry run pylint --rcfile=.pylintrc **/*.py"
+      - name: Run Django checks
+        run: poetry run python manage.py check
       - name: Run Tests
-        run: |
-          poetry run python manage.py check
-          poetry run python manage.py test
-          poetry run python manage.py migrate
+        run: poetry run python manage.py test --parallel auto
+      - name: Run migrations
+        run: poetry run python manage.py migrate
 
   build:
     if: github.event_name == 'pull_request'
@@ -55,6 +66,7 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+          cache: 'pip'
       - name: Install system dependencies
         run: sudo apt update && sudo apt install -y build-essential python3-dev
       # install & configure poetry
@@ -62,6 +74,15 @@ jobs:
         uses: snok/install-poetry@v1.3.1
         with:
           virtualenvs-create: true
+          virtualenvs-in-project: true
+      # cache poetry dependencies
+      - name: Cache Poetry dependencies
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: ${{ runner.os }}-poetry-3.11-${{ hashFiles('**/poetry.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-poetry-3.11-
       # install dependencies
       - name: Install dependencies
         run: poetry install
@@ -73,3 +94,5 @@ jobs:
           repository: camerahub/camerahub
           tags: testing
           push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
