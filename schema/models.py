@@ -1513,15 +1513,15 @@ class LensModel(models.Model):
         if not self.lens_type and self.nominal_max_angle_diag and self.nominal_min_angle_diag:
             if self.nominal_min_angle_diag <= 8:
                 self.lens_type = 'Super telephoto'
-            elif self.nominal_min_angle_diag > 8 and self.nominal_min_angle_diag <= 25:
+            elif 8 < self.nominal_min_angle_diag <= 25:
                 self.lens_type = 'Medium telephoto'
-            elif self.nominal_min_angle_diag > 25 and self.nominal_min_angle_diag <= 30:
+            elif 25 < self.nominal_min_angle_diag <= 30:
                 self.lens_type = 'Short telephoto'
-            elif self.nominal_min_angle_diag > 39 and self.nominal_min_angle_diag <= 62:
+            elif 39 < self.nominal_min_angle_diag <= 62:
                 self.lens_type = 'Normal'
-            elif self.nominal_max_angle_diag > 62 and self.nominal_max_angle_diag <= 84:
+            elif 62 < self.nominal_max_angle_diag <= 84:
                 self.lens_type = 'Wide angle'
-            elif self.nominal_max_angle_diag > 84 and self.nominal_max_angle_diag <= 120:
+            elif 84 < self.nominal_max_angle_diag <= 120:
                 self.lens_type = 'Super wide angle'
             elif self.nominal_max_angle_diag > 120:
                 self.lens_type = 'Fisheye'
