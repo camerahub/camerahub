@@ -114,6 +114,22 @@ files = [
 cli = ["click"]
 
 [[package]]
+name = "crispy-bootstrap5"
+version = "2026.9"
+description = "Bootstrap5 template pack for django-crispy-forms"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "crispy_bootstrap5-2026.9-py3-none-any.whl", hash = "sha256:b65409c50f5b71383770075e6cbb8335405efa1487f874ff6be6f2f6953b041c"},
+    {file = "crispy_bootstrap5-2026.9.tar.gz", hash = "sha256:e574e6e910e97f5a32f5a18cc632d8bfd71cc4cb0f8fdd531e15f8618af2488b"},
+]
+
+[package.dependencies]
+django = ">=5.2"
+django-crispy-forms = ">=2.3"
+
+[[package]]
 name = "dill"
 version = "0.4.1"
 description = "serialize all of Python"
@@ -221,15 +237,18 @@ test = ["djangorestframework", "graphene-django", "pytest", "pytest-cov", "pytes
 
 [[package]]
 name = "django-crispy-forms"
-version = "1.14.0"
+version = "2.7"
 description = "Best way to have Django DRY forms"
 optional = false
-python-versions = ">=3.7"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "django-crispy-forms-1.14.0.tar.gz", hash = "sha256:35887b8851a931374dd697207a8f56c57a9c5cb9dbf0b9fa54314da5666cea5b"},
-    {file = "django_crispy_forms-1.14.0-py3-none-any.whl", hash = "sha256:bc4d2037f6de602d39c0bc452ac3029d1f5d65e88458872cc4dbc01c3a400604"},
+    {file = "django_crispy_forms-2.7-py3-none-any.whl", hash = "sha256:42a7ecb05ac3fd050d006dfe7aeceb7f318c30e5b5124ff619e2be252f36f096"},
+    {file = "django_crispy_forms-2.7.tar.gz", hash = "sha256:4c59bed60417375cba26cebb2c67ab350b655934670270b1c89dbcd7e60f1b4c"},
 ]
+
+[package.dependencies]
+django = ">=5.2"
 
 [[package]]
 name = "django-currentuser"
@@ -1533,4 +1552,4 @@ pgsql = ["psycopg2"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "b9634e61c7b7a9b94abbe6854ba741a7e2992106b74e29bb9f8cdb84b51da37f"
+content-hash = "c4c78be2436421e1ad42c04f69c7180abfb430c2542335fc8fb8a9841ba2c8c6"
