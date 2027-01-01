@@ -1,0 +1,31 @@
+{% spaceless %}
+{% for field in form %}
+  {% if field.is_hidden %}
+    {{ field }}
+  {% else %}
+    <div class="mb-3">
+      {% if field.field.widget.input_type == 'checkbox' %}
+        <div class="form-check">
+          {{ field }}
+          <label class="form-check-label" for="{{ field.id_for_label }}">
+            {{ field.label }}
+          </label>
+        </div>
+      {% else %}
+        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+        {% if field.help_text %}
+          <small class="d-block text-muted mb-1">{{ field.help_text|safe }}</small>
+        {% endif %}
+        {{ field }}
+      {% endif %}
+      {% if field.errors %}
+        <div class="invalid-feedback d-block">
+          {{ field.errors }}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endfor %}
+{% endspaceless %}
+
+
