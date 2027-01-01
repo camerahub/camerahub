@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
 {% load static %}
 
 {% block heading %}
@@ -10,9 +9,10 @@
 
 {% block content %}
 <p>Enter your details to create a free account for CameraHub</p>
-<form method="post">
+<form method="post" class="form">
   {% csrf_token %}
-  {{ form|crispy }}
-  <button type="submit">Register</button>
+  {% include 'forms/bootstrap_form.html' %}
+  <button type="submit" class="btn btn-primary mt-3">Register</button>
 </form>
 {% endblock %}
+
