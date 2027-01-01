@@ -8,9 +8,21 @@
 {% block content %}
 {% if object_list %}
 {% if filter %}
-<div class="d-flex p-2 align-items-end">  
-  <form action="" method="get" class="form">
-    {% crispy filter.form 'bootstrap5' %}
+<div class="mb-3 pb-2" style="background-color: #f8f9fa; border-radius: 0.25rem; padding: 1rem;">
+  <form action="" method="get" class="form row g-2 align-items-end gy-0">
+    {% for field in filter.form %}
+      {% if field.name != 'csrfmiddlewaretoken' %}
+      <div class="col-lg-auto col-md-auto col-sm-6">
+        <label for="{{ field.id_for_label }}" class="form-label mb-1 d-block small" style="font-size: 0.875rem;">{{ field.label }}</label>
+        <div style="width: auto; min-width: 130px;">
+          {% include "form_field.html" with field=field %}
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+    </div>
   </form>
 </div>
 {% endif %}
